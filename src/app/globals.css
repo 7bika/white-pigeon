@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — light theme is default, dark via .dark class
+   Values are space-separated R G B triplets so Tailwind can do
+   alpha modulation via "rgb(var(--bg) / <alpha-value>)".
+============================================================ */
+:root {
+  --bg: 255 255 255;
+  --bg-elevated: 250 250 247;
+  --cream: 245 242 236;
+  --fg: 14 14 16;
+  --fg-muted: 107 107 112;
+  --fg-subtle: 154 154 159;
+  --border: 232 230 224;
+  --border-strong: 212 210 204;
+  --brand-soft: 230 237 248;
+}
+
+.dark {
+  --bg: 10 10 11;
+  --bg-elevated: 17 17 20;
+  --cream: 20 20 26;
+  --fg: 245 242 236;
+  --fg-muted: 154 154 159;
+  --fg-subtle: 107 107 112;
+  --border: 31 31 34;
+  --border-strong: 42 42 46;
+  --brand-soft: 20 32 57;
+}
+
+/* ============================================================
+   Base
+============================================================ */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   Reusable utilities
+============================================================ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Underline-on-hover for nav links */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Image zoom on parent hover */
+.lift-img { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.lift:hover .lift-img { transform: scale(1.04); }
+
+/* Hero vignette for text readability */
+.hero-vignette {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Editorial wing watermark — used as decorative bg element */
+.wing-watermark { color: #1A4FAB; opacity: 0.06; }
+.dark .wing-watermark { opacity: 0.08; }
+
+/* Image placeholder background when image fails / loading */
+.img-bg {
+  background: linear-gradient(135deg, rgb(var(--cream)), rgb(var(--bg-elevated)));
+}

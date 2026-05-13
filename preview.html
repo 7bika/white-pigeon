@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>White Pigeon — Mode contemporaine</title>
+    <meta
+      name="description"
+      content="Maison de prêt-à-porter — femme, homme, garçon, fillette."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: ["class", '[data-theme="dark"]'],
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Instrument Serif"', "serif"],
+              sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                DEFAULT: "#1A4FAB",
+                hover: "#143D87",
+                soft: "#E6EDF8",
+              },
+            },
+            letterSpacing: {
+              tightest: "-0.04em",
+              editorial: "-0.025em",
+            },
+          },
+        },
+      }
+    </script>
+
+    <style>
+      :root {
+        --brand: #1a4fab;
+        --brand-hover: #143d87;
+        --brand-soft: #e6edf8;
+        --bg: #ffffff;
+        --bg-elevated: #fafaf7;
+        --fg: #0e0e10;
+        --fg-muted: #6b6b70;
+        --fg-subtle: #9a9a9f;
+        --cream: #f5f2ec;
+        --border: #e8e6e0;
+        --border-strong: #d4d2cc;
+      }
+      [data-theme="dark"] {
+        --bg: #0a0a0b;
+        --bg-elevated: #111114;
+        --fg: #f5f2ec;
+        --fg-muted: #9a9a9f;
+        --fg-subtle: #6b6b70;
+        --cream: #14141a;
+        --border: #1f1f22;
+        --border-strong: #2a2a2e;
+        --brand-soft: #142039;
+      }
+
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      html,
+      body {
+        background: var(--bg);
+        color: var(--fg);
+      }
+      body {
+        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+        font-feature-settings: "ss01", "cv11";
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      .font-serif {
+        font-family: "Instrument Serif", serif;
+      }
+      .text-fg {
+        color: var(--fg);
+      }
+      .text-fg-muted {
+        color: var(--fg-muted);
+      }
+      .text-fg-subtle {
+        color: var(--fg-subtle);
+      }
+      .bg-bg {
+        background: var(--bg);
+      }
+      .bg-elevated {
+        background: var(--bg-elevated);
+      }
+      .bg-cream {
+        background: var(--cream);
+      }
+      .border-divider {
+        border-color: var(--border);
+      }
+      .border-divider-strong {
+        border-color: var(--border-strong);
+      }
+
+      /* The signature wing mark — used as decorative watermark */
+      .wing-watermark {
+        color: var(--brand);
+        opacity: 0.06;
+      }
+
+      /* Hover lift for product/category cards */
+      .lift-img {
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .lift:hover .lift-img {
+        transform: scale(1.04);
+      }
+
+      /* Underline-on-hover for nav */
+      .nav-link {
+        position: relative;
+        transition: color 0.2s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 1px;
+        background: var(--fg);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      /* Marquee for announcement bar */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-track {
+        animation: marquee 40s linear infinite;
+      }
+
+      /* Subtle entrance for hero */
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .rise {
+        animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .rise-1 {
+        animation-delay: 0.1s;
+      }
+      .rise-2 {
+        animation-delay: 0.25s;
+      }
+      .rise-3 {
+        animation-delay: 0.4s;
+      }
+      .rise-4 {
+        animation-delay: 0.55s;
+      }
+
+      /* Editorial number ticker */
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Hide scrollbar on scroll snap rails */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Custom button */
+      .btn-primary {
+        background: var(--brand);
+        color: white;
+        transition:
+          background 0.2s ease,
+          transform 0.15s ease;
+      }
+      .btn-primary:hover {
+        background: var(--brand-hover);
+      }
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--fg);
+        color: var(--fg);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .btn-ghost:hover {
+        background: var(--fg);
+        color: var(--bg);
+      }
+
+      /* Image placeholder shimmer if photo doesn't load */
+      .img-bg {
+        background: linear-gradient(135deg, var(--cream), var(--bg-elevated));
+      }
+
+      /* Subtle vignette on hero for text contrast */
+      .hero-vignette {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 30%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+      }
+
+      /* Dotted column rule for editorial feel */
+      .col-rule {
+        background-image: linear-gradient(
+          to bottom,
+          var(--border-strong) 50%,
+          transparent 50%
+        );
+        background-size: 1px 6px;
+        background-repeat: repeat-y;
+      }
+
+      /* Theme toggle pill */
+      .theme-pill {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- ============================================================ -->
+    <!-- ANNOUNCEMENT BAR                                             -->
+    <!-- ============================================================ -->
+    <div
+      class="bg-[#0E0E10] text-white text-[11px] tracking-[0.18em] uppercase overflow-hidden border-b border-black/20"
+      style="height: 36px; line-height: 36px"
+    >
+      <div class="flex whitespace-nowrap marquee-track">
+        <div class="flex items-center gap-12 pr-12">
+          <span>Livraison gratuite dès 300 TND</span>
+          <span class="opacity-40">·</span>
+          <span>Paiement à la livraison partout en Tunisie</span>
+          <span class="opacity-40">·</span>
+          <span>Nouveautés Printemps · Été 26 en ligne</span>
+          <span class="opacity-40">·</span>
+          <span>Retours faciles sous 14 jours</span>
+          <span class="opacity-40">·</span>
+        </div>
+        <div class="flex items-center gap-12 pr-12" aria-hidden="true">
+          <span>Livraison gratuite dès 300 TND</span>
+          <span class="opacity-40">·</span>
+          <span>Paiement à la livraison partout en Tunisie</span>
+          <span class="opacity-40">·</span>
+          <span>Nouveautés Printemps · Été 26 en ligne</span>
+          <span class="opacity-40">·</span>
+          <span>Retours faciles sous 14 jours</span>
+          <span class="opacity-40">·</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- HEADER                                                       -->
+    <!-- ============================================================ -->
+    <header
+      class="sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-divider"
+    >
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div class="flex items-center justify-between" style="height: 72px">
+          <!-- Mobile menu trigger -->
+          <button
+            id="mobile-menu-btn"
+            class="lg:hidden -ml-2 p-2 text-fg"
+            aria-label="Ouvrir le menu"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <!-- Logo -->
+          <a
+            href="/"
+            class="flex items-center gap-2.5 lg:absolute lg:left-10"
+            aria-label="White Pigeon — Accueil"
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 100 100"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 78 C18 56, 30 40, 50 36 C 35 28, 24 18, 14 12 L 24 18 C 38 28, 56 32, 70 28 C 60 38, 46 46, 30 60 C 26 66, 22 72, 14 78 Z"
+                fill="var(--brand)"
+              />
+            </svg>
+            <span
+              class="font-serif text-[22px] tracking-tightest leading-none"
+              style="color: var(--brand); letter-spacing: -0.03em"
+              >white pigeon</span
+            >
+          </a>
+
+          <!-- Center nav -->
+          <nav
+            class="hidden lg:flex items-center gap-9 mx-auto text-[13px] tracking-[0.08em] uppercase font-medium"
+          >
+            <a href="#" class="nav-link">Femme</a>
+            <a href="#" class="nav-link">Homme</a>
+            <a href="#" class="nav-link">Garçon</a>
+            <a href="#" class="nav-link">Fillette</a>
+            <a href="#" class="nav-link" style="color: var(--brand)"
+              >Nouveautés</a
+            >
+          </nav>
+
+          <!-- Right actions -->
+          <div class="flex items-center gap-1 lg:gap-2">
+            <button
+              class="p-2.5 hover:bg-elevated rounded-full transition-colors"
+              aria-label="Rechercher"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
+              id="theme-toggle"
+              class="p-2.5 hover:bg-elevated rounded-full transition-colors"
+              aria-label="Changer de thème"
+            >
+              <svg
+                id="theme-icon-sun"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg
+                id="theme-icon-moon"
+                class="hidden"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <a
+              href="#"
+              class="hidden sm:block p-2.5 hover:bg-elevated rounded-full transition-colors"
+              aria-label="Mon compte"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="hidden sm:block p-2.5 hover:bg-elevated rounded-full transition-colors"
+              aria-label="Liste de souhaits"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="relative p-2.5 hover:bg-elevated rounded-full transition-colors"
+              aria-label="Panier"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M6 7h12l-1 13H7L6 7z" stroke-linejoin="round" />
+                <path d="M9 7a3 3 0 0 1 6 0" stroke-linecap="round" />
+              </svg>
+              <span
+                class="absolute -top-0.5 -right-0.5 bg-brand text-white text-[10px] font-medium tabular rounded-full w-4 h-4 flex items-center justify-center"
+                style="background: var(--brand)"
+                >2</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- HERO                                                         -->
+    <!-- ============================================================ -->
+    <section
+      class="relative overflow-hidden"
+      style="height: min(88vh, 900px); min-height: 600px"
+    >
+      <div class="absolute inset-0 img-bg">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=80"
+          alt="Collection Printemps 26"
+          class="w-full h-full object-cover"
+          onerror="this.style.display = 'none'"
+        />
+      </div>
+      <div class="absolute inset-0 hero-vignette"></div>
+
+      <!-- Floating editorial label top-right -->
+      <div
+        class="absolute top-8 right-6 lg:right-10 text-white/80 text-[11px] tracking-[0.2em] uppercase rise rise-1"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-px bg-white/60"></span>
+          <span>Édition №26</span>
+        </div>
+      </div>
+
+      <!-- Bottom-left composition -->
+      <div class="absolute inset-x-0 bottom-0">
+        <div class="max-w-[1440px] mx-auto px-5 lg:px-10 pb-12 lg:pb-20">
+          <div class="max-w-[760px]">
+            <p
+              class="text-white/85 text-[11px] tracking-[0.22em] uppercase mb-5 rise rise-1"
+            >
+              Collection · Printemps · Été 26
+            </p>
+            <h1
+              class="font-serif text-white leading-[0.95] tracking-editorial rise rise-2"
+              style="font-size: clamp(48px, 8vw, 112px)"
+            >
+              L'élégance prend<br />
+              <em class="not-italic" style="font-style: italic">son envol.</em>
+            </h1>
+            <p
+              class="text-white/85 text-[15px] lg:text-[16px] leading-relaxed max-w-[480px] mt-6 rise rise-3"
+            >
+              Des pièces essentielles, taillées pour durer. Une collection qui
+              célèbre la lumière, le mouvement, et le silence du beau geste.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 mt-8 rise rise-4">
+              <a
+                href="#"
+                class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[13px] tracking-[0.1em] uppercase font-medium rounded-full"
+              >
+                Découvrir la collection
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[13px] tracking-[0.1em] uppercase font-medium rounded-full text-white border border-white/40 hover:bg-white hover:text-black transition-colors"
+              >
+                Voir le lookbook
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle scroll cue -->
+      <div
+        class="hidden lg:flex absolute left-10 bottom-8 items-center gap-3 text-white/60 text-[10px] tracking-[0.3em] uppercase rise rise-4"
+      >
+        <span>Faites défiler</span>
+        <span class="block w-12 h-px bg-white/40"></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BRAND PROMISE STRIP                                          -->
+    <!-- ============================================================ -->
+    <section class="border-b border-divider">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div
+          class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0"
+          style="border-color: var(--border)"
+        >
+          <div
+            class="flex items-center gap-3 py-5 px-4 lg:px-6"
+            style="border-color: var(--border)"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              style="color: var(--brand)"
+            >
+              <path d="M3 7h13v10H3z" />
+              <path d="M16 10h4l2 3v4h-6V10z" />
+              <circle cx="7" cy="18" r="2" />
+              <circle cx="18" cy="18" r="2" />
+            </svg>
+            <div class="leading-tight">
+              <p class="text-[12px] font-medium">Livraison Tunisie</p>
+              <p class="text-[11px] text-fg-muted">24–72h, partout</p>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-3 py-5 px-4 lg:px-6"
+            style="border-color: var(--border)"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              style="color: var(--brand)"
+            >
+              <rect x="2" y="6" width="20" height="13" rx="2" />
+              <path d="M2 10h20M6 15h4" />
+            </svg>
+            <div class="leading-tight">
+              <p class="text-[12px] font-medium">Paiement à la livraison</p>
+              <p class="text-[11px] text-fg-muted">En toute confiance</p>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-3 py-5 px-4 lg:px-6"
+            style="border-color: var(--border)"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              style="color: var(--brand)"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" />
+              <path
+                d="M3 3v5h5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="leading-tight">
+              <p class="text-[12px] font-medium">Retours faciles</p>
+              <p class="text-[11px] text-fg-muted">14 jours</p>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-3 py-5 px-4 lg:px-6"
+            style="border-color: var(--border)"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              style="color: var(--brand)"
+            >
+              <path
+                d="M21 15a4 4 0 0 1-4 4H7l-4 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="leading-tight">
+              <p class="text-[12px] font-medium">Service client</p>
+              <p class="text-[11px] text-fg-muted">7j/7 par chat</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY SHOWCASE                                            -->
+    <!-- ============================================================ -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16"
+        >
+          <div>
+            <p
+              class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-3"
+            >
+              Explorer
+            </p>
+            <h2
+              class="font-serif tracking-editorial leading-[0.95]"
+              style="font-size: clamp(38px, 5.5vw, 72px)"
+            >
+              L'univers <em style="font-style: italic">White Pigeon</em>
+            </h2>
+          </div>
+          <p class="text-fg-muted text-[14px] leading-relaxed max-w-md">
+            Quatre univers, une même attention au détail. Sélectionnez le vôtre.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+          <!-- Femme -->
+          <a
+            href="#"
+            class="lift group relative block aspect-[3/4] overflow-hidden bg-elevated"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+              alt="Femme"
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+            />
+            <div
+              class="absolute inset-0"
+              style="
+                background: linear-gradient(
+                  180deg,
+                  transparent 50%,
+                  rgba(0, 0, 0, 0.5) 100%
+                );
+              "
+            ></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-white">
+              <p
+                class="text-[10px] tracking-[0.22em] uppercase opacity-80 mb-1"
+              >
+                Collection
+              </p>
+              <h3 class="font-serif text-3xl lg:text-4xl tracking-editorial">
+                Femme
+              </h3>
+              <div
+                class="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] tracking-[0.18em] uppercase"
+              >
+                <span>Découvrir</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </a>
+          <!-- Homme -->
+          <a
+            href="#"
+            class="lift group relative block aspect-[3/4] overflow-hidden bg-elevated"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80"
+              alt="Homme"
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+            />
+            <div
+              class="absolute inset-0"
+              style="
+                background: linear-gradient(
+                  180deg,
+                  transparent 50%,
+                  rgba(0, 0, 0, 0.5) 100%
+                );
+              "
+            ></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-white">
+              <p
+                class="text-[10px] tracking-[0.22em] uppercase opacity-80 mb-1"
+              >
+                Collection
+              </p>
+              <h3 class="font-serif text-3xl lg:text-4xl tracking-editorial">
+                Homme
+              </h3>
+              <div
+                class="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] tracking-[0.18em] uppercase"
+              >
+                <span>Découvrir</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </a>
+          <!-- Garçon -->
+          <a
+            href="#"
+            class="lift group relative block aspect-[3/4] overflow-hidden bg-elevated"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?auto=format&fit=crop&w=900&q=80"
+              alt="Garçon"
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+            />
+            <div
+              class="absolute inset-0"
+              style="
+                background: linear-gradient(
+                  180deg,
+                  transparent 50%,
+                  rgba(0, 0, 0, 0.5) 100%
+                );
+              "
+            ></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-white">
+              <p
+                class="text-[10px] tracking-[0.22em] uppercase opacity-80 mb-1"
+              >
+                Collection
+              </p>
+              <h3 class="font-serif text-3xl lg:text-4xl tracking-editorial">
+                Garçon
+              </h3>
+              <div
+                class="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] tracking-[0.18em] uppercase"
+              >
+                <span>Découvrir</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </a>
+          <!-- Fillette -->
+          <a
+            href="#"
+            class="lift group relative block aspect-[3/4] overflow-hidden bg-elevated"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=900&q=80"
+              alt="Fillette"
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+            />
+            <div
+              class="absolute inset-0"
+              style="
+                background: linear-gradient(
+                  180deg,
+                  transparent 50%,
+                  rgba(0, 0, 0, 0.5) 100%
+                );
+              "
+            ></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-white">
+              <p
+                class="text-[10px] tracking-[0.22em] uppercase opacity-80 mb-1"
+              >
+                Collection
+              </p>
+              <h3 class="font-serif text-3xl lg:text-4xl tracking-editorial">
+                Fillette
+              </h3>
+              <div
+                class="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] tracking-[0.18em] uppercase"
+              >
+                <span>Découvrir</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURED PRODUCTS                                            -->
+    <!-- ============================================================ -->
+    <section class="py-20 lg:py-28 border-t border-divider">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-12 lg:mb-14">
+          <div>
+            <p
+              class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-3"
+            >
+              Sélection
+            </p>
+            <h2
+              class="font-serif tracking-editorial leading-[0.95]"
+              style="font-size: clamp(34px, 4.5vw, 56px)"
+            >
+              Nouveautés
+            </h2>
+          </div>
+          <a
+            href="#"
+            class="hidden sm:flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-medium border-b border-current pb-1 hover:opacity-60 transition-opacity"
+          >
+            Tout voir
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M5 12h14M13 5l7 7-7 7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
+          <!-- Product 1 -->
+          <a href="#" class="lift group block">
+            <div class="relative aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1551803091-e20673f15770?auto=format&fit=crop&w=700&q=80"
+                alt="Chemise lin"
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+              <span
+                class="absolute top-3 left-3 bg-bg text-fg text-[10px] tracking-[0.18em] uppercase px-2 py-1"
+                >Nouveau</span
+              >
+              <button
+                aria-label="Ajouter aux favoris"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Femme · Hauts
+            </p>
+            <h3 class="text-[14px] font-medium leading-snug">
+              Chemise en lin Maïa
+            </h3>
+            <p class="text-[14px] tabular mt-1">
+              189 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <!-- Product 2 -->
+          <a href="#" class="lift group block">
+            <div class="relative aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"
+                alt="Pantalon"
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+              <button
+                aria-label="Ajouter aux favoris"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Homme · Bas
+            </p>
+            <h3 class="text-[14px] font-medium leading-snug">
+              Pantalon Tailleur Léon
+            </h3>
+            <p class="text-[14px] tabular mt-1">
+              249 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <!-- Product 3 -->
+          <a href="#" class="lift group block">
+            <div class="relative aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80"
+                alt="Robe"
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+              <span
+                class="absolute top-3 left-3 text-white text-[10px] tracking-[0.18em] uppercase px-2 py-1"
+                style="background: var(--brand)"
+                >Édition limitée</span
+              >
+              <button
+                aria-label="Ajouter aux favoris"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Femme · Robes
+            </p>
+            <h3 class="text-[14px] font-medium leading-snug">
+              Robe Soie Adèle
+            </h3>
+            <p class="text-[14px] tabular mt-1">
+              329 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <!-- Product 4 -->
+          <a href="#" class="lift group block">
+            <div class="relative aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=700&q=80"
+                alt="Pull enfant"
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+              <button
+                aria-label="Ajouter aux favoris"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Garçon · Hauts
+            </p>
+            <h3 class="text-[14px] font-medium leading-snug">
+              Pull en coton Émile
+            </h3>
+            <p class="text-[14px] tabular mt-1">
+              79 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+        </div>
+
+        <!-- Mobile: see all -->
+        <div class="sm:hidden mt-8 text-center">
+          <a
+            href="#"
+            class="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-medium border-b border-current pb-1"
+          >
+            Tout voir
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M5 12h14M13 5l7 7-7 7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- EDITORIAL SPLIT — LOOKBOOK                                   -->
+    <!-- ============================================================ -->
+    <section class="bg-cream">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="grid lg:grid-cols-2">
+          <!-- Image -->
+          <div
+            class="relative aspect-[4/5] lg:aspect-auto lg:min-h-[640px] order-1 lg:order-1"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1485518882345-15568b007407?auto=format&fit=crop&w=1400&q=80"
+              alt="Lookbook"
+              class="w-full h-full object-cover"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <!-- Text -->
+          <div
+            class="flex items-center px-6 sm:px-10 lg:px-16 py-16 lg:py-24 order-2 lg:order-2"
+          >
+            <div class="max-w-[480px]">
+              <p
+                class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-5"
+              >
+                Lookbook · Saison 26
+              </p>
+              <h2
+                class="font-serif tracking-editorial leading-[0.95]"
+                style="font-size: clamp(38px, 5vw, 64px)"
+              >
+                L'art de la <em style="font-style: italic">légèreté.</em>
+              </h2>
+              <p class="text-fg-muted text-[15px] leading-relaxed mt-6">
+                Une collection pensée comme un voyage. Lin, soie, cotons à grain
+                fin — des matières qui respirent et accompagnent le mouvement.
+                Découvrez les pièces qui définissent la saison.
+              </p>
+              <!-- Numbered editorial details -->
+              <div class="mt-10 space-y-4">
+                <div class="flex gap-4 pb-4 border-b border-divider">
+                  <span class="font-serif text-2xl tabular text-fg-muted"
+                    >01</span
+                  >
+                  <div>
+                    <p class="text-[13px] font-medium">Matières naturelles</p>
+                    <p class="text-[12px] text-fg-muted">
+                      Lin, coton, soie tissés en Tunisie.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4 pb-4 border-b border-divider">
+                  <span class="font-serif text-2xl tabular text-fg-muted"
+                    >02</span
+                  >
+                  <div>
+                    <p class="text-[13px] font-medium">Coupes intemporelles</p>
+                    <p class="text-[12px] text-fg-muted">
+                      Pensées pour traverser les saisons.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="font-serif text-2xl tabular text-fg-muted"
+                    >03</span
+                  >
+                  <div>
+                    <p class="text-[13px] font-medium">Atelier local</p>
+                    <p class="text-[12px] text-fg-muted">
+                      Confection à Tunis, savoir-faire artisanal.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <a
+                href="#"
+                class="inline-flex items-center gap-2 mt-10 text-[12px] tracking-[0.18em] uppercase font-medium border-b border-current pb-1 hover:opacity-60 transition-opacity"
+              >
+                Voir le lookbook complet
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M5 12h14M13 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TRENDING / BEST-SELLERS — horizontal rail                    -->
+    <!-- ============================================================ -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-12">
+          <div>
+            <p
+              class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-3"
+            >
+              Les essentiels
+            </p>
+            <h2
+              class="font-serif tracking-editorial leading-[0.95]"
+              style="font-size: clamp(34px, 4.5vw, 56px)"
+            >
+              Bestsellers
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar">
+        <div
+          class="flex gap-4 lg:gap-6 px-5 lg:px-10 pb-2"
+          style="width: max-content"
+        >
+          <a href="#" class="lift block w-[260px] lg:w-[300px]">
+            <div class="aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Femme · T-shirts
+            </p>
+            <h3 class="text-[14px] font-medium">T-shirt Coton Origine</h3>
+            <p class="text-[14px] tabular mt-1">
+              59 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <a href="#" class="lift block w-[260px] lg:w-[300px]">
+            <div class="aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Homme · Chemises
+            </p>
+            <h3 class="text-[14px] font-medium">Chemise Oxford Albert</h3>
+            <p class="text-[14px] tabular mt-1">
+              169 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <a href="#" class="lift block w-[260px] lg:w-[300px]">
+            <div class="aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Femme · Vestes
+            </p>
+            <h3 class="text-[14px] font-medium">Veste Trench Camille</h3>
+            <p class="text-[14px] tabular mt-1">
+              449 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <a href="#" class="lift block w-[260px] lg:w-[300px]">
+            <div class="aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Garçon · Bas
+            </p>
+            <h3 class="text-[14px] font-medium">Pantalon Sport Antoine</h3>
+            <p class="text-[14px] tabular mt-1">
+              89 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <a href="#" class="lift block w-[260px] lg:w-[300px]">
+            <div class="aspect-[3/4] overflow-hidden bg-elevated mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1503944168849-8bf86875b08c?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="w-full h-full object-cover lift-img"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <p
+              class="text-[10px] tracking-[0.18em] uppercase text-fg-muted mb-1"
+            >
+              Fillette · Robes
+            </p>
+            <h3 class="text-[14px] font-medium">Robe d'été Lila</h3>
+            <p class="text-[14px] tabular mt-1">
+              95 <span class="text-fg-muted text-[12px]">TND</span>
+            </p>
+          </a>
+          <div class="w-5 lg:w-10" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BRAND STORY                                                  -->
+    <!-- ============================================================ -->
+    <section
+      class="border-t border-divider py-24 lg:py-32 relative overflow-hidden"
+    >
+      <!-- Wing watermark -->
+      <svg
+        class="absolute -right-10 top-1/2 -translate-y-1/2 wing-watermark pointer-events-none"
+        width="600"
+        height="600"
+        viewBox="0 0 100 100"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M14 78 C18 56, 30 40, 50 36 C 35 28, 24 18, 14 12 L 24 18 C 38 28, 56 32, 70 28 C 60 38, 46 46, 30 60 C 26 66, 22 72, 14 78 Z"
+        />
+      </svg>
+
+      <div class="max-w-[1080px] mx-auto px-5 lg:px-10 relative">
+        <p
+          class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-6 text-center"
+        >
+          — Notre maison —
+        </p>
+        <h2
+          class="font-serif tracking-editorial leading-[0.98] text-center mx-auto max-w-[860px]"
+          style="font-size: clamp(38px, 5.5vw, 76px)"
+        >
+          Une mode pensée pour <em style="font-style: italic">durer,</em> portée
+          pour <em style="font-style: italic">vivre.</em>
+        </h2>
+        <p
+          class="text-fg-muted text-[15px] leading-relaxed text-center max-w-[580px] mx-auto mt-8"
+        >
+          Depuis Tunis, White Pigeon dessine des vêtements à la croisée du
+          contemporain et du naturel. Des matières choisies, des coupes pensées,
+          des gestes hérités. Une mode silencieuse, qui prend son temps.
+        </p>
+        <div class="flex justify-center mt-10">
+          <a
+            href="#"
+            class="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-medium border-b border-current pb-1 hover:opacity-60 transition-opacity"
+          >
+            Notre histoire
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M5 12h14M13 5l7 7-7 7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- INSTAGRAM / COMMUNITY                                        -->
+    <!-- ============================================================ -->
+    <section class="border-t border-divider py-20 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div class="text-center mb-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-3">
+            @whitepigeon.tn
+          </p>
+          <h2
+            class="font-serif tracking-editorial leading-[0.95]"
+            style="font-size: clamp(30px, 4vw, 48px)"
+          >
+            Portée par notre communauté
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1485518882345-15568b007407?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1551803091-e20673f15770?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+          <a
+            href="#"
+            class="lift block aspect-square overflow-hidden bg-elevated"
+            ><img
+              class="w-full h-full object-cover lift-img"
+              onerror="this.style.display = 'none'"
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80"
+              alt=""
+          /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- NEWSLETTER                                                   -->
+    <!-- ============================================================ -->
+    <section class="bg-cream py-20 lg:py-24">
+      <div class="max-w-[1080px] mx-auto px-5 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <p
+              class="text-[11px] tracking-[0.22em] uppercase text-fg-muted mb-4"
+            >
+              Restez informé
+            </p>
+            <h2
+              class="font-serif tracking-editorial leading-[0.95]"
+              style="font-size: clamp(32px, 4.5vw, 56px)"
+            >
+              La maison, en avant-première.
+            </h2>
+          </div>
+          <div>
+            <p class="text-fg-muted text-[14px] leading-relaxed mb-6">
+              Nouveautés, accès anticipé aux soldes et coulisses des collections
+              — directement dans votre boîte.
+            </p>
+            <form
+              class="flex flex-col sm:flex-row gap-2"
+              onsubmit="
+                event.preventDefault()
+                alert('Merci ! Votre demande a été enregistrée.')
+              "
+            >
+              <input
+                type="email"
+                placeholder="votre@email.com"
+                required
+                class="flex-1 px-5 py-3.5 bg-bg border border-divider-strong text-[14px] focus:outline-none focus:border-current"
+                style="border-color: var(--border-strong)"
+              />
+              <button
+                type="submit"
+                class="btn-primary px-7 py-3.5 text-[12px] tracking-[0.1em] uppercase font-medium"
+              >
+                S'inscrire
+              </button>
+            </form>
+            <p class="text-[11px] text-fg-subtle mt-3">
+              En vous inscrivant, vous acceptez notre politique de
+              confidentialité.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                       -->
+    <!-- ============================================================ -->
+    <footer class="border-t border-divider pt-16 pb-8 bg-bg">
+      <div class="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div
+          class="grid grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-divider"
+        >
+          <!-- Brand col -->
+          <div class="col-span-2">
+            <div class="flex items-center gap-2.5 mb-5">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 100 100"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 78 C18 56, 30 40, 50 36 C 35 28, 24 18, 14 12 L 24 18 C 38 28, 56 32, 70 28 C 60 38, 46 46, 30 60 C 26 66, 22 72, 14 78 Z"
+                  fill="var(--brand)"
+                />
+              </svg>
+              <span
+                class="font-serif text-[26px]"
+                style="color: var(--brand); letter-spacing: -0.03em"
+                >white pigeon</span
+              >
+            </div>
+            <p class="text-fg-muted text-[14px] leading-relaxed max-w-[380px]">
+              Maison de prêt-à-porter contemporaine. Tunis, depuis 2018.
+            </p>
+            <div class="flex items-center gap-4 mt-6">
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="hover:opacity-60 transition-opacity"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" /></svg
+              ></a>
+              <a
+                href="#"
+                aria-label="Facebook"
+                class="hover:opacity-60 transition-opacity"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg
+              ></a>
+              <a
+                href="#"
+                aria-label="TikTok"
+                class="hover:opacity-60 transition-opacity"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg
+              ></a>
+              <a
+                href="#"
+                aria-label="Pinterest"
+                class="hover:opacity-60 transition-opacity"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M11 8s-2 6-3 12M11 8c0-1 1-2 3-2s3 1 3 3-2 4-4 4-3-1-3-2"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <!-- Boutique -->
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase font-medium mb-4">
+              Boutique
+            </p>
+            <ul class="space-y-2.5 text-[13px] text-fg-muted">
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Femme</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Homme</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Garçon</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Fillette</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Nouveautés</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Soldes</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Aide -->
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase font-medium mb-4">
+              Aide
+            </p>
+            <ul class="space-y-2.5 text-[13px] text-fg-muted">
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Livraison</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Retours</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Guide des tailles</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Suivre ma commande</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">FAQ</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Nous contacter</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Maison -->
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase font-medium mb-4">
+              Maison
+            </p>
+            <ul class="space-y-2.5 text-[13px] text-fg-muted">
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Notre histoire</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">Lookbook</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Boutiques</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Carrières</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors"
+                  >Mentions légales</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-fg transition-colors">CGV</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom strip -->
+        <div
+          class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pt-8 text-[12px] text-fg-muted"
+        >
+          <p>© 2026 White Pigeon. Tous droits réservés.</p>
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] tracking-[0.18em] uppercase"
+              >Paiement</span
+            >
+            <div class="flex items-center gap-2">
+              <span
+                class="px-2 py-1 border border-divider-strong text-[11px] tracking-[0.1em]"
+                style="border-color: var(--border-strong)"
+                >Espèces</span
+              >
+              <span
+                class="px-2 py-1 border border-divider-strong text-[11px] tracking-[0.1em]"
+                style="border-color: var(--border-strong)"
+                >À la livraison</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- CRISP CHAT BUBBLE PLACEHOLDER                                -->
+    <!-- ============================================================ -->
+    <button
+      id="chat-bubble"
+      aria-label="Ouvrir le chat"
+      class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full text-white shadow-lg flex items-center justify-center transition-all hover:scale-105"
+      style="
+        background: var(--brand);
+        box-shadow: 0 8px 24px rgba(26, 79, 171, 0.32);
+      "
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <path
+          d="M21 15a4 4 0 0 1-4 4H7l-4 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <!-- ============================================================ -->
+    <!-- MOBILE NAV DRAWER                                            -->
+    <!-- ============================================================ -->
+    <div id="mobile-nav" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div
+        id="mobile-nav-overlay"
+        class="absolute inset-0 bg-black/40 backdrop-blur-sm"
+      ></div>
+      <div
+        class="absolute inset-y-0 left-0 w-[88%] max-w-[380px] bg-bg flex flex-col"
+      >
+        <div
+          class="flex items-center justify-between p-5 border-b border-divider"
+        >
+          <span
+            class="font-serif text-[22px]"
+            style="color: var(--brand); letter-spacing: -0.03em"
+            >white pigeon</span
+          >
+          <button id="mobile-nav-close" aria-label="Fermer" class="p-2">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto px-5 py-6">
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#"
+                class="flex items-center justify-between py-3.5 border-b border-divider"
+                ><span class="font-serif text-2xl">Femme</span
+                ><svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  class="text-fg-muted"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center justify-between py-3.5 border-b border-divider"
+                ><span class="font-serif text-2xl">Homme</span
+                ><svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  class="text-fg-muted"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center justify-between py-3.5 border-b border-divider"
+                ><span class="font-serif text-2xl">Garçon</span
+                ><svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  class="text-fg-muted"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center justify-between py-3.5 border-b border-divider"
+                ><span class="font-serif text-2xl">Fillette</span
+                ><svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  class="text-fg-muted"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center justify-between py-3.5 border-b border-divider"
+                style="color: var(--brand)"
+                ><span class="font-serif text-2xl">Nouveautés</span
+                ><svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" /></svg
+              ></a>
+            </li>
+          </ul>
+          <div
+            class="mt-8 pt-6 border-t border-divider space-y-3 text-[14px] text-fg-muted"
+          >
+            <a href="#" class="block">Mon compte</a>
+            <a href="#" class="block">Liste de souhaits</a>
+            <a href="#" class="block">Suivre ma commande</a>
+            <a href="#" class="block">Nous contacter</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <script>
+      // Theme toggle
+      ;(function () {
+        const root = document.documentElement
+        const btn = document.getElementById("theme-toggle")
+        const sun = document.getElementById("theme-icon-sun")
+        const moon = document.getElementById("theme-icon-moon")
+        const stored = localStorage.getItem("wp-theme")
+        if (stored) root.dataset.theme = stored
+        function syncIcons() {
+          const isDark = root.dataset.theme === "dark"
+          sun.classList.toggle("hidden", isDark)
+          moon.classList.toggle("hidden", !isDark)
+        }
+        syncIcons()
+        btn.addEventListener("click", () => {
+          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"
+          localStorage.setItem("wp-theme", root.dataset.theme)
+          syncIcons()
+        })
+      })()
+
+      // Mobile nav
+      ;(function () {
+        const open = document.getElementById("mobile-menu-btn")
+        const close = document.getElementById("mobile-nav-close")
+        const overlay = document.getElementById("mobile-nav-overlay")
+        const drawer = document.getElementById("mobile-nav")
+        function show() {
+          drawer.classList.remove("hidden")
+          document.body.style.overflow = "hidden"
+        }
+        function hide() {
+          drawer.classList.add("hidden")
+          document.body.style.overflow = ""
+        }
+        open.addEventListener("click", show)
+        close.addEventListener("click", hide)
+        overlay.addEventListener("click", hide)
+      })()
+    </script>
+  </body>
+</html>
